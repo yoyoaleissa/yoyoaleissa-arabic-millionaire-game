@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>من سيربح المليون؟</title>
+<meta name="claude:search" content="لعبة مسابقة صفية تفاعلية باللغة العربية لليوم العالمي للغة العربية، على نمط لوحة جيوباردي: ست فئات وستة أسئلة لكل فئة بنقاط من ٢٠٠ إلى ١٢٠٠. يختار المعلم الفئات ويعدّل الأسئلة، وتتنافس الفرق مع مؤقت وأصوات ولوحة نتائج نهائية. تصميم كحلي وذهبي بزخارف وخط عربي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--navy:#0a1633;--navy2:#0f2150;--navy3:#16307a;--gold:#e6c36a;--gold2:#b8902f;--goldl:#f8e7b0;--ink:#f4efe2;--mute:#a9b3cc;--ok:#2fbf71;--bad:#e2484b;--card:rgba(255,255,255,.04)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--navy);color:var(--ink);font:17px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% -10%,#1d3d92 0,transparent 60%),radial-gradient(ellipse at 50% 120%,#13296a 0,transparent 55%),var(--navy)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23e6c36a' stroke-width='1.2'%3E%3Cpath d='M40 6l9 21 21-9-9 22 9 22-21-9-9 21-9-21-21 9 9-22-9-22 21 9z'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3C/g%3E%3C/svg%3E");background-size:80px}
+h1,h2,h3{margin:0;line-height:1.15}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--goldl);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;font-weight:700;border:1.5px solid var(--gold);color:var(--goldl);background:rgba(230,195,106,.06);transition:transform .15s,background .2s,box-shadow .2s}
+.btn:hover{background:rgba(230,195,106,.16);transform:translateY(-1px)}
+.btn.gold{background:linear-gradient(180deg,#f3d88a,#c99a32);color:#1a1200;border-color:#f8e7b0;box-shadow:0 6px 24px rgba(230,195,106,.3)}
+.btn.gold:hover{box-shadow:0 8px 30px rgba(230,195,106,.5)}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:15px}
+.btn[disabled]{opacity:.4;cursor:default;transform:none}
+.btn.danger{border-color:#e2484b;color:#ffb3b4}
+.screen{display:none;min-height:100vh;animation:fade .5s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.gt{background:linear-gradient(180deg,#fff4cf 0%,#e6c36a 45%,#a87a1e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ OPENING ============ -->
+<style>
+#intro{position:relative;display:none;place-items:center;text-align:center;padding:40px 16px;overflow:hidden}
+#intro.on{display:grid}
+.dhad{position:absolute;inset:0;display:grid;place-items:center;font-family:"Aref Ruqaa",serif;font-size:min(80vw,78vh);line-height:1;color:var(--gold);opacity:.045;pointer-events:none;user-select:none}
+.medal{display:block;width:min(200px,40vw);margin:0 auto 6px;filter:drop-shadow(0 10px 40px rgba(230,195,106,.35));animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.spin{transform-origin:100px 100px;animation:rot 40s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.title{font-family:"Aref Ruqaa",serif;font-weight:700;font-size:clamp(52px,10vw,124px);line-height:1.2;text-shadow:0 0 1px #0000}
+.title-wrap{position:relative;display:inline-block;padding:0 10px}
+.title-wrap::before,.title-wrap::after{content:"";position:absolute;top:55%;width:clamp(30px,8vw,120px);height:2px;background:linear-gradient(90deg,transparent,var(--gold))}
+.title-wrap::before{right:100%}.title-wrap::after{left:100%;transform:scaleX(-1)}
+.sub{font-family:"Reem Kufi",sans-serif;font-size:clamp(18px,2.6vw,28px);color:var(--goldl);margin-top:8px}
+.sub2{color:var(--mute);max-width:640px;margin:14px auto 30px;font-size:18px}
+.intro-btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.intro-btns .btn{min-height:56px;padding:12px 30px;font-size:19px}
+.quote{margin-top:44px;font-family:"Aref Ruqaa",serif;font-size:clamp(20px,2.4vw,28px);color:var(--gold);opacity:.85}
+</style>
+<section id="intro" class="screen on">
+  <div class="dhad" aria-hidden="true">ض</div>
+  <div>
+    <svg class="medal" viewBox="0 0 200 200" aria-hidden="true">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c4"/><stop offset=".5" stop-color="#e6c36a"/><stop offset="1" stop-color="#9c7018"/></linearGradient>
+      </defs>
+      <g class="spin" fill="none" stroke="url(#g1)" stroke-width="2">
+        <path d="M100 8l22 50 50-22-22 50 22 50-50-22-22 50-22-50-50 22 22-50-22-50 50 22z"/>
+        <path d="M100 30l16 37 37-16-16 37 16 37-37-16-16 37-16-37-37 16 16-37-16-37 37 16z" opacity=".6"/>
+      </g>
+      <circle cx="100" cy="100" r="52" fill="#0f2150" stroke="url(#g1)" stroke-width="4"/>
+      <circle cx="100" cy="100" r="44" fill="none" stroke="#e6c36a" stroke-width="1" stroke-dasharray="2 5"/>
+      <text x="100" y="128" text-anchor="middle" font-family="Aref Ruqaa,serif" font-size="78" font-weight="700" fill="url(#g1)">ض</text>
+    </svg>
+    <div class="title-wrap"><h1 class="title gt">من سيربح المليون؟</h1></div>
+    <p class="sub">اليوم العالمي للغة العربية — ١٨ ديسمبر</p>
+    <p class="sub2">مسابقة لغة الضاد: اختاروا الفئة والنقاط، فكلما كبرت النقاط صعب السؤال. ست فئات وستة وثلاثون سؤالًا جاهزة، ويمكنكم تغيير عددها.</p>
+    <div class="intro-btns">
+      <button class="btn gold" id="goSetup">ابدأ المسابقة</button>
+      <button class="btn" id="goEdit">تخصيص الفئات والأسئلة</button>
+      <button class="btn" id="goResume" hidden>متابعة اللعبة المحفوظة</button>
+    </div>
+    <p class="quote">«لغتي هويتي»</p>
+  </div>
+</section>
+
+<!-- ============ SETUP ============ -->
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:28px 16px 60px}
+.h2{font-family:"Reem Kufi",sans-serif;font-size:clamp(30px,4vw,44px);color:var(--gold);text-align:center;margin-bottom:6px}
+.lead{text-align:center;color:var(--mute);margin:0 0 26px}
+.panel{background:linear-gradient(180deg,rgba(22,48,122,.55),rgba(15,33,80,.55));border:1px solid rgba(230,195,106,.35);border-radius:22px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.setup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.panel h3{font-family:"Reem Kufi",sans-serif;color:var(--goldl);font-size:22px;margin-bottom:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(230,195,106,.15);flex-wrap:wrap}
+.row:last-child{border:0}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button[disabled]{opacity:.35;cursor:default}
+.stepper button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);font-size:22px;color:var(--gold)}
+.stepper b{font-family:"Reem Kufi";font-size:26px;width:36px;text-align:center}
+.field{width:100%;padding:10px 14px;border-radius:12px;border:1px solid rgba(230,195,106,.35);background:rgba(5,12,32,.6);min-height:46px}
+.field:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(230,195,106,.25)}
+.team-inputs{display:grid;gap:10px}
+.team-inputs label{display:flex;align-items:center;gap:10px}
+.dot{flex:none;width:16px;height:16px;border-radius:50%}
+.sw{position:relative;width:58px;height:32px;border-radius:99px;background:#29365c;border:1px solid rgba(230,195,106,.4);transition:background .2s;flex:none}
+.sw::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#cfd6e6;transition:right .2s,background .2s}
+.sw[aria-checked=true]{background:var(--gold2)}
+.sw[aria-checked=true]::after{right:29px;background:#fff6d8}
+.sel{padding:8px 12px;border-radius:12px;background:rgba(5,12,32,.6);border:1px solid rgba(230,195,106,.35);min-height:44px}
+.cta{display:flex;justify-content:center;gap:14px;margin-top:26px;flex-wrap:wrap}
+.cta .btn{min-height:56px;padding:12px 34px;font-size:19px}
+.hint{color:var(--mute);font-size:14px}
+</style>
+<section id="setup" class="screen">
+  <div class="wrap">
+    <h2 class="h2">إعداد المسابقة</h2>
+    <p class="lead">اختاروا عدد الفرق وأسماءها، ثم إعدادات اللعب.</p>
+    <div class="setup-grid">
+      <div class="panel">
+        <h3>الفرق المتنافسة</h3>
+        <div class="row"><span>عدد الفرق <span class="hint">(فريق واحد = لاعب فردي)</span></span>
+          <div class="stepper"><button id="tMinus" aria-label="إنقاص">−</button><b id="tCount">٢</b><button id="tPlus" aria-label="زيادة">+</button></div>
+        </div>
+        <div class="team-inputs" id="teamInputs"></div>
+      </div>
+      <div class="panel">
+        <h3>إعدادات اللعب</h3>
+        <div class="row"><span>المؤقت</span><button class="sw" role="switch" id="swTimer" aria-label="المؤقت"></button></div>
+        <div class="row"><span>مدة الإجابة</span>
+          <select class="sel" id="secs"><option value="15">١٥ ثانية</option><option value="20">٢٠ ثانية</option><option value="30">٣٠ ثانية</option><option value="45">٤٥ ثانية</option><option value="60">٦٠ ثانية</option><option value="90">٩٠ ثانية</option></select>
+        </div>
+        <div class="row"><span>خصم النقاط عند الإجابة الخاطئة</span><button class="sw" role="switch" id="swPen" aria-label="خصم النقاط"></button></div>
+        <div class="row"><span>المؤثرات الصوتية</span><button class="sw" role="switch" id="swSound" aria-label="الصوت"></button></div>
+        <p class="hint">يمكنكم أيضًا منح النقاط أو خصمها يدويًا من لوحة النتائج أثناء اللعب.</p>
+      </div>
+    </div>
+    <div class="cta">
+      <button class="btn gold" id="startGame">انطلاق المسابقة</button>
+      <button class="btn" id="setupEdit">تعديل الأسئلة أولًا</button>
+      <button class="btn" data-home>الرئيسية</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDITOR ============ -->
+<style>
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:thin}
+.tab{flex:none;padding:10px 18px;border-radius:14px;border:1px solid rgba(230,195,106,.3);background:var(--card);font-weight:700;min-height:46px;max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab.on{background:linear-gradient(180deg,#f3d88a,#c99a32);color:#1a1200;border-color:var(--goldl)}
+.tab .n{font-family:"Reem Kufi";opacity:.7;margin-inline-end:6px}
+.cat-name{display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.cat-name .field{flex:1 1 260px;font-size:20px;font-weight:700}
+.sugg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.sugg button{padding:6px 12px;border-radius:99px;border:1px dashed rgba(230,195,106,.45);font-size:14px;color:var(--goldl);min-height:36px}
+.sugg button:hover{background:rgba(230,195,106,.12)}
+.qedit{display:grid;gap:16px}
+.qcard{border:1px solid rgba(230,195,106,.25);border-radius:18px;padding:16px;background:rgba(5,12,32,.35)}
+.qhead{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.qhead .badge{font-family:"Reem Kufi";background:var(--gold);color:#1a1200;border-radius:10px;padding:2px 12px;font-size:18px}
+.qhead label{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:15px}
+.qhead input{width:110px}
+textarea.field{resize:vertical;min-height:70px;line-height:1.5}
+.opts-edit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:10px}
+.oe{display:flex;align-items:center;gap:8px;border-radius:14px;padding:4px 8px 4px 4px;border:1px solid transparent}
+.oe.right{border-color:var(--ok);background:rgba(47,191,113,.1)}
+.oe .lt{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;border:1px solid var(--gold);color:var(--gold)}
+.oe .radio{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;font-size:20px;color:var(--mute)}
+.oe.right .radio{color:var(--ok)}
+.counts{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:center;margin-bottom:16px;padding:12px 18px;border-radius:18px;background:rgba(5,12,32,.45);border:1px solid rgba(230,195,106,.25)}
+.cnt{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--goldl)}
+.qhead .del{margin-inline-start:auto}
+.ed-bar{position:sticky;bottom:0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:14px;margin:24px -16px 0;background:linear-gradient(0deg,var(--navy) 60%,transparent)}
+</style>
+<section id="editor" class="screen">
+  <div class="wrap">
+    <h2 class="h2">تخصيص الفئات والأسئلة</h2>
+    <p class="lead">حدّدوا عدد الفئات (حتى ٨) وعدد الأسئلة في كل فئة (حتى ١٠)، وغيّروا اسم أي فئة، وعدّلوا الأسئلة والخيارات والنقاط، واختاروا الإجابة الصحيحة بالضغط على ✓. التغييرات تُحفظ تلقائيًا.</p>
+    <div class="counts">
+      <div class="cnt"><span>عدد الفئات</span><div class="stepper"><button id="cMinus" aria-label="إنقاص عدد الفئات">−</button><b id="cN"></b><button id="cPlus" aria-label="زيادة عدد الفئات">+</button></div></div>
+      <div class="cnt"><span>عدد الأسئلة في هذه الفئة</span><div class="stepper"><button id="qMinus" aria-label="إنقاص عدد الأسئلة">−</button><b id="qN"></b><button id="qPlus" aria-label="زيادة عدد الأسئلة">+</button></div></div>
+      <button class="btn sm" id="qAll">تطبيق هذا العدد على كل الفئات</button>
+    </div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="panel">
+      <div class="cat-name"><label for="catName" style="color:var(--goldl);font-weight:700">اسم الفئة</label><input class="field" id="catName" maxlength="40"><button class="btn sm danger" id="delCat">حذف هذه الفئة</button></div>
+      <div class="sugg" id="sugg"></div>
+      <div class="qedit" id="qedit"></div>
+    </div>
+    <div class="ed-bar">
+      <button class="btn gold" id="edStart">متابعة إلى المسابقة</button>
+      <button class="btn danger" id="edReset">استعادة الأسئلة الأصلية</button>
+      <button class="btn" data-home>الرئيسية</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOARD ============ -->
+<style>
+#board .wrap{max-width:1500px;padding-top:14px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.logo{font-family:"Aref Ruqaa",serif;font-size:clamp(26px,3vw,38px);font-weight:700}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools .btn{min-height:42px;padding:6px 14px;font-size:15px}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-bottom:16px}
+.team{position:relative;border-radius:18px;padding:8px 14px;background:rgba(5,12,32,.55);border:1.5px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:10px;transition:border-color .3s,box-shadow .3s,transform .3s}
+.team.turn{border-color:var(--gold);box-shadow:0 0 0 3px rgba(230,195,106,.25),0 10px 30px rgba(230,195,106,.2);transform:translateY(-2px)}
+.team.turn::before{content:"الدور الآن";position:absolute;top:-11px;right:14px;background:var(--gold);color:#1a1200;font-size:12px;font-weight:800;padding:1px 10px;border-radius:99px}
+.team .info{flex:1;cursor:pointer}
+.team .nm{font-weight:800;font-size:18px;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team .sc{font-family:"Reem Kufi";font-size:clamp(26px,2.6vw,36px);color:var(--goldl);line-height:1.1;transition:color .3s}
+.team .sc.bump{animation:bump .6s}
+@keyframes bump{40%{transform:scale(1.25);color:#fff}}
+.adj{display:flex;gap:6px}
+.adj button{width:44px;height:44px;border-radius:10px;border:1px solid rgba(230,195,106,.4);font-weight:800;color:var(--goldl);font-size:18px}
+.adj button:hover{background:rgba(230,195,106,.15)}
+.grid{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:clamp(5px,.8vw,12px)}
+.ch{display:grid;place-items:center;text-align:center;padding:10px 6px;min-height:clamp(50px,7.5vh,90px);border-radius:14px;background:linear-gradient(180deg,#1b3a8f,#0f2150);border:1.5px solid var(--gold);font-family:"Reem Kufi",sans-serif;font-weight:700;font-size:clamp(14px,1.6vw,24px);color:var(--goldl);line-height:1.25;overflow-wrap:anywhere;box-shadow:inset 0 0 20px rgba(230,195,106,.15)}
+.cell{position:relative;display:grid;place-items:center;min-height:clamp(48px,8.2vh,96px);border-radius:14px;background:linear-gradient(180deg,#183488,#0c1c48);border:1px solid rgba(230,195,106,.45);font-family:"Reem Kufi",sans-serif;font-weight:700;font-size:clamp(20px,3vw,46px);transition:transform .2s,box-shadow .2s,background .2s;animation:pop .5s backwards}
+.cell span{color:transparent;background:linear-gradient(180deg,#fff4cf,#e6c36a 55%,#b0821f);-webkit-background-clip:text;background-clip:text}
+.cell:not([disabled]):hover{transform:scale(1.05);box-shadow:0 0 0 2px var(--gold),0 10px 30px rgba(230,195,106,.35);background:linear-gradient(180deg,#2146ac,#10245c)}
+.cell.empty{visibility:hidden}
+.cell[disabled]{cursor:default;background:rgba(5,12,32,.6);border-color:rgba(255,255,255,.08);animation:none}
+.cell[disabled] span{background:none;color:#3c4a70;font-size:.6em}
+.cell .res{position:absolute;inset:auto 4px 4px;font-family:Tajawal;font-size:clamp(10px,1vw,14px);font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell .res.ok{color:#6fe3a2}.cell .res.no{color:#ff8f91}.cell .res.rv{color:var(--mute)}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.progress{margin-top:14px;text-align:center;color:var(--mute);font-size:15px}
+</style>
+<section id="board" class="screen">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="logo gt">من سيربح المليون؟</div>
+      <div class="tools">
+        <button class="btn" id="bSound">🔊 الصوت</button>
+        <button class="btn" id="bFull">ملء الشاشة</button>
+        <button class="btn" id="bEdit">تعديل الأسئلة</button>
+        <button class="btn" id="bEnd">النتائج النهائية</button>
+        <button class="btn danger" id="bRestart">إعادة اللعبة</button>
+      </div>
+    </div>
+    <div class="teams" id="teams"></div>
+    <div class="grid" id="grid"></div>
+    <p class="progress" id="prog"></p>
+  </div>
+</section>
+
+<!-- ============ QUESTION ============ -->
+<style>
+#qv{position:fixed;inset:0;z-index:20;display:none;overflow-y:auto;background:radial-gradient(ellipse at 50% 0,#1f3f99 0,var(--navy) 70%)}
+#qv.on{display:block;animation:zoom .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes zoom{from{opacity:0;transform:scale(.85)}}
+.qwrap{max-width:1200px;margin:0 auto;padding:20px 16px 40px;min-height:100%;display:flex;flex-direction:column}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.qcat{font-family:"Reem Kufi";font-size:clamp(18px,2vw,26px);color:var(--goldl)}
+.qpts{font-family:"Reem Kufi";font-size:clamp(24px,3vw,40px);padding:2px 22px;border-radius:99px;background:linear-gradient(180deg,#f3d88a,#c99a32);color:#1a1200}
+.ring{position:relative;width:clamp(74px,9vw,104px);aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}
+.ring .bg{stroke:rgba(255,255,255,.1)}
+.ring .fg{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .3s}
+.ring.low .fg{stroke:var(--bad)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:"Reem Kufi";font-size:clamp(26px,3vw,40px)}
+.ring.low b{color:#ff8f91;animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.15)}}
+.who{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin:16px 0 6px}
+.who .lbl{color:var(--mute)}
+.chip{padding:6px 16px;border-radius:99px;border:1.5px solid rgba(255,255,255,.2);font-weight:700;min-height:42px;display:inline-flex;align-items:center;gap:8px}
+.chip.on{border-color:var(--gold);background:rgba(230,195,106,.18);color:var(--goldl)}
+.chip[disabled]{opacity:.5;cursor:default}
+.qtext{margin:18px auto 26px;text-align:center;font-size:clamp(26px,3.6vw,52px);font-weight:800;line-height:1.45;max-width:1050px;padding:26px clamp(16px,3vw,44px);border-radius:28px;background:linear-gradient(180deg,rgba(27,58,143,.7),rgba(12,28,72,.7));border:2px solid var(--gold);box-shadow:0 0 60px rgba(230,195,106,.15),inset 0 0 40px rgba(0,0,0,.3);position:relative;overflow-wrap:anywhere}
+.qtext::before,.qtext::after{content:"۞";position:absolute;top:50%;transform:translateY(-50%);color:var(--gold);font-size:22px;opacity:.7}
+.qtext::before{right:10px}.qtext::after{left:10px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);max-width:1100px;width:100%;margin:0 auto}
+@media(max-width:700px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;align-items:center;gap:14px;text-align:right;padding:14px 18px;min-height:clamp(64px,9vh,96px);border-radius:999px;border:2px solid rgba(230,195,106,.6);background:linear-gradient(180deg,#132b6e,#0a1838);font-size:clamp(20px,2.4vw,32px);font-weight:700;transition:transform .15s,background .3s,border-color .3s;animation:slide .45s backwards;overflow-wrap:anywhere}
+.opt:nth-child(2){animation-delay:.08s}.opt:nth-child(3){animation-delay:.16s}.opt:nth-child(4){animation-delay:.24s}
+@keyframes slide{from{opacity:0;transform:translateX(-30px)}}
+.opt .lt{flex:none;width:clamp(40px,4vw,56px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#1a1200;font-weight:800}
+.opt:not([disabled]):hover{transform:translateY(-2px);background:linear-gradient(180deg,#1f44a8,#0f2150);border-color:var(--goldl)}
+.opt[disabled]{cursor:default}
+.opt.pick{background:linear-gradient(180deg,#d9a530,#8d6516);border-color:#ffe9a8;color:#fff}
+.opt.right{background:linear-gradient(180deg,#30c779,#167a45);border-color:#a5f5c8;color:#fff;animation:glow 1s 2}
+.opt.wrong{background:linear-gradient(180deg,#e2484b,#8e1f22);border-color:#ffb3b4;color:#fff;animation:shake .5s}
+.opt.dim{opacity:.4}
+@keyframes glow{50%{box-shadow:0 0 40px rgba(47,191,113,.8)}}
+@keyframes shake{25%{transform:translateX(8px)}50%{transform:translateX(-8px)}75%{transform:translateX(5px)}}
+.verdict{min-height:64px;margin:22px auto 6px;text-align:center;font-family:"Reem Kufi";font-size:clamp(24px,3vw,40px)}
+.verdict.ok{color:#6fe3a2}.verdict.no{color:#ff8f91}.verdict.rv{color:var(--goldl)}
+.qact{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+.qact .btn{min-height:54px;padding:10px 28px;font-size:18px}
+</style>
+<div id="qv" role="dialog" aria-modal="true" aria-labelledby="qtext">
+  <div class="qwrap">
+    <div class="qtop">
+      <div class="qcat" id="qcat"></div>
+      <div class="ring" id="ring" hidden><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="ringFg" cx="50" cy="50" r="44" stroke-dasharray="276.5"/></svg><b id="ringN"></b></div>
+      <div class="qpts" id="qpts"></div>
+    </div>
+    <div class="who" id="who"></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="opts" id="opts"></div>
+    <div class="verdict" id="verdict" aria-live="polite"></div>
+    <div class="qact">
+      <button class="btn" id="qPause" hidden>إيقاف المؤقت</button>
+      <button class="btn" id="qReveal">كشف الإجابة الصحيحة</button>
+      <button class="btn gold" id="qBack">العودة إلى اللوحة</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FINAL ============ -->
+<style>
+#final{text-align:center}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:5;width:100%;height:100%}
+.crown{font-family:"Aref Ruqaa";font-size:clamp(40px,6vw,80px);font-weight:700}
+.winner{font-family:"Reem Kufi";font-size:clamp(30px,5vw,64px);color:#fff;margin:6px 0 4px;text-shadow:0 0 30px rgba(230,195,106,.6)}
+.podium{display:grid;gap:12px;max-width:760px;margin:28px auto 0}
+.pr{display:flex;align-items:center;gap:16px;padding:14px 20px;border-radius:18px;background:rgba(5,12,32,.6);border:1px solid rgba(230,195,106,.25);animation:slide .5s backwards;text-align:right}
+.pr.first{border:2px solid var(--gold);background:linear-gradient(90deg,rgba(230,195,106,.25),rgba(5,12,32,.6));transform:scale(1.03)}
+.pr .rk{font-family:"Reem Kufi";font-size:30px;color:var(--gold);width:44px;flex:none;text-align:center}
+.pr .nm{flex:1;font-weight:800;font-size:clamp(20px,2.4vw,28px)}
+.pr .sc{font-family:"Reem Kufi";font-size:clamp(26px,3vw,40px);color:var(--goldl)}
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#c99a32,#f3d88a);border-radius:9px}
+</style>
+<section id="final" class="screen">
+  <canvas id="confetti"></canvas>
+  <div class="wrap" style="position:relative;z-index:6">
+    <div class="crown gt">النتائج النهائية</div>
+    <p class="sub" id="winLbl"></p>
+    <div class="winner" id="winner"></div>
+    <div class="podium" id="podium"></div>
+    <div class="cta">
+      <button class="btn gold" id="fNew">لعبة جديدة</button>
+      <button class="btn" id="fBoard">العودة إلى اللوحة</button>
+      <button class="btn" data-home>الرئيسية</button>
+    </div>
+    <p class="quote" style="text-align:center">كل عام ولغتنا العربية بخير</p>
+  </div>
+</section>
+
+<!-- ============ DIALOG + TOAST ============ -->
+<style>
+#dlg{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(3,8,22,.75);padding:16px}
+#dlg.on{display:grid;animation:fade .25s}
+.dbox{max-width:480px;width:100%;text-align:center;padding:28px}
+.dbox p{font-size:20px;margin:0 0 22px}
+.dbox .cta{margin:0}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);z-index:60;background:#1b2b5c;border:1px solid var(--gold);padding:12px 22px;border-radius:14px;transition:transform .35s;max-width:92vw;text-align:center}
+#toast.on{transform:translateX(-50%)}
+</style>
+<div id="dlg" role="alertdialog" aria-modal="true"><div class="panel dbox"><p id="dlgT"></p><div class="cta"><button class="btn gold" id="dlgY">نعم</button><button class="btn" id="dlgN">إلغاء</button></div></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+/* ---------- Default content: 6 categories × 6 questions ---------- */
+const PTS=[200,400,600,800,1000,1200];
+const RAW=[
+ ['النحو',[
+  ['ما إعراب كلمة «الطالبُ» في جملة: «حضرَ الطالبُ»؟',['فاعل مرفوع','مفعول به منصوب','مبتدأ مرفوع','خبر مرفوع'],0],
+  ['أيُّ الكلمات الآتية فعلٌ ماضٍ؟',['يكتبُ','اكتبْ','كتبَ','كتابٌ'],2],
+  ['ما علامة رفع المثنّى؟',['الضمة','الواو','الياء','الألف'],3],
+  ['ما إعراب كلمة «نورٌ» في جملة: «إنّ العلمَ نورٌ»؟',['اسم إنّ منصوب','خبر إنّ مرفوع','مبتدأ مؤخر','صفة مرفوعة'],1],
+  ['ما إعراب كلمة «جميلًا» في جملة: «كان الجوُّ جميلًا»؟',['حال منصوبة','مفعول به منصوب','خبر كان منصوب','نعت منصوب'],2],
+  ['ما نوع «لا» في قولنا: «لا كسولَ ناجحٌ»؟',['نافية للجنس','ناهية جازمة','نافية تعمل عمل ليس','زائدة'],0]]],
+ ['الصرف',[
+  ['ما جذر كلمة «مكتبة»؟',['م ك ت','ك ت ب','ك ت م','م ك ب'],1],
+  ['ما وزن كلمة «كاتِب»؟',['فعّال','مفعول','فاعِل','فعيل'],2],
+  ['كلمة «مكتوب» تُعدّ:',['اسم مفعول','اسم فاعل','اسم مكان','مصدرًا'],0],
+  ['ما مصدر الفعل «استغفرَ»؟',['مغفرة','غُفران','تغفير','استغفار'],3],
+  ['الفعل «وَعَدَ» فعلٌ معتلّ من نوع:',['أجوف','مثال','ناقص','لفيف'],1],
+  ['جمع كلمة «مسجد» هو «مساجد»، فما وزنه؟',['أفعال','فُعول','مفاعيل','مفاعِل'],3]]],
+ ['البلاغة',[
+  ['في قولنا: «العلمُ نورٌ» تشبيهٌ من نوع:',['تشبيه تام','تشبيه بليغ','تشبيه تمثيلي','تشبيه مرسل'],1],
+  ['ما أركان التشبيه الأربعة؟',['المشبّه، المشبّه به، الأداة، وجه الشبه','الفاعل، الفعل، المفعول، الحال','المبتدأ، الخبر، الأداة، الصفة','الطباق، الجناس، السجع، المقابلة'],0],
+  ['في جملة: «رأيتُ أسدًا يخطبُ في الناس» صورة بلاغية هي:',['استعارة مكنية','كناية','تشبيه مجمل','استعارة تصريحية'],3],
+  ['قولهم: «فلانٌ كثيرُ الرماد» كنايةٌ عن:',['البخل','الشجاعة','الكرم','الفقر'],2],
+  ['ما المحسّن البديعي في: «يظهرُ الصديقُ في الفرحِ والحزنِ»؟',['طباق','جناس','سجع','تورية'],0],
+  ['ما المحسّن البديعي في: «صلّيتُ المغربَ في المغربِ»؟',['طباق','مقابلة','جناس تام','سجع'],2]]],
+ ['الإملاء',[
+  ['اختر الكتابة الصحيحة:',['لاكن','لكنّ','لكين','لاكنّ'],1],
+  ['التاء في آخر كلمة «مدرسة» هي:',['تاء مفتوحة','هاء أصلية','تاء الفاعل','تاء مربوطة'],3],
+  ['لماذا كُتبت الهمزة على الواو في كلمة «مُؤْمِن»؟',['لأنها ساكنة وما قبلها مضموم','لأنها مضمومة وما قبلها مفتوح','لأنها متطرفة','لأنها مفتوحة وما قبلها مكسور'],0],
+  ['اختر الكتابة الصحيحة للهمزة المتطرفة بعد كسر:',['شاطأ','شاطؤ','شاطئ','شاطء'],2],
+  ['أيُّ الكلمات الآتية تبدأ بهمزة وصل؟',['إكرام','أحمد','أَخَذَ','استخراج'],3],
+  ['أيُّ الكلمات الآتية تُكتب ألفها مقصورة (ى)؟',['مشى','دعا','سما','عصا'],0]]],
+ ['المفردات والمعاني',[
+  ['ما مرادف كلمة «السرور»؟',['الحزن','الفرح','الغضب','الخوف'],1],
+  ['ما ضدّ كلمة «الشجاعة»؟',['الكرم','الصدق','الجُبن','القوة'],2],
+  ['ما جمع كلمة «قلب»؟',['قلوب','أقلاب','قلائب','قلبات'],0],
+  ['ما معنى كلمة «الغيث»؟',['الريح','الحرّ الشديد','الثلج','المطر'],3],
+  ['ما معنى كلمة «اليَراع»؟',['السيف','القلم','الحصان','الكتاب'],1],
+  ['ماذا يُسمّى صغير الأسد؟',['الجرو','المُهر','الشِّبل','الحُوار'],2]]],
+ ['تاريخ اللغة العربية وأعلامها',[
+  ['في أي يوم يُحتفل باليوم العالمي للغة العربية؟',['١٨ ديسمبر','٢١ فبراير','١ يناير','٢٣ أبريل'],0],
+  ['كم عدد حروف الهجاء العربية؟',['٢٦ حرفًا','٣٠ حرفًا','٢٨ حرفًا','٢٤ حرفًا'],2],
+  ['مَن يُنسب إليه وضع علم النحو في الروايات المشهورة؟',['سيبويه','أبو الأسود الدؤلي','الجاحظ','المتنبي'],1],
+  ['ما اسم الكتاب الشهير الذي ألّفه سيبويه في النحو؟',['العين','لسان العرب','البيان والتبيين','الكتاب'],3],
+  ['مَن صاحب معجم «العين»، أول معجم في العربية؟',['ابن منظور','الفيروزآبادي','الخليل بن أحمد الفراهيدي','ابن جنّي'],2],
+  ['في أي عام اعتُمدت العربية لغةً رسمية في الأمم المتحدة؟',['١٩٧٣','١٩٤٨','١٩٦٠','١٩٩٠'],0]]]
+];
+const SUGG=['النحو','الصرف','البلاغة','الإملاء','المفردات والمعاني','تاريخ اللغة العربية وأعلامها','الأدب والشعر','الأمثال العربية','الخط العربي','علامات الترقيم','الأضداد والمترادفات','الجموع'];
+const COLORS=['#e6c36a','#4fc3f7','#ef6f8a','#6fe3a2','#b39ddb','#ffab5e'];
+const LET=['أ','ب','ج','د'];
+let idn=Date.now();const uid=()=>'q'+(idn++).toString(36);
+const defData=()=>({cats:RAW.map(([name,qs])=>({name,qs:qs.map(([q,o,a],i)=>({id:uid(),q,o:[...o],a,p:PTS[i]}))}))});
+const MAXC=8,MAXQ=10;
+
+/* ---------- State + storage ---------- */
+const blankQ=p=>({id:uid(),q:'',o:['','','',''],a:0,p});
+const KEY='wald-millionaire-v1';
+let S={data:defData(),teams:[{n:'الفريق الأول',s:0},{n:'الفريق الثاني',s:0}],turn:0,used:{},active:false,set:{timer:true,secs:30,pen:false,sound:true}};
+try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.data&&Array.isArray(j.data.cats)&&j.data.cats.length){S=Object.assign(S,j);S.data.cats.forEach(c=>{if(!c.qs.length)c.qs.push(blankQ(200));c.qs.forEach(q=>{if(!q.id)q.id=uid()})})}}catch(e){}
+let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},150)};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace('-','−');
+
+/* ---------- Sound (Web Audio, no files) ---------- */
+let ac;
+const tone=(f,t,d,type='sine',v=.18,f2)=>{if(!S.set.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,s);if(f2)o.frequency.exponentialRampToValueAtTime(f2,s+d);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.05)}catch(e){}};
+const SFX={
+ select(){tone(440,0,.15,'triangle');tone(660,.1,.15,'triangle');tone(880,.2,.35,'triangle',.2)},
+ ok(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.1,.4,'triangle',.22));tone(1568,.45,.6,'sine',.1)},
+ bad(){tone(220,0,.5,'sawtooth',.13,110);tone(180,.25,.6,'sawtooth',.13,90)},
+ tick(){tone(1200,0,.06,'square',.06)},
+ win(){[523,523,523,659,784,659,784,1047].forEach((f,i)=>tone(f,[0,.15,.3,.45,.75,1.0,1.15,1.4][i],i===7?1.2:.3,'triangle',.22));[262,330,392].forEach(f=>tone(f,1.4,1.4,'sine',.1))},
+ click(){tone(700,0,.05,'triangle',.08)}
+};
+
+/* ---------- Screens ---------- */
+const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0);if(id==='intro')$('goResume').hidden=!S.active};
+document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>show('intro'));
+
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3200)};
+let dlgY=null;
+const ask=(txt,yes,yl='نعم')=>{$('dlgT').textContent=txt;$('dlgY').textContent=yl;dlgY=yes;$('dlg').classList.add('on');$('dlgN').focus()};
+$('dlgN').onclick=()=>$('dlg').classList.remove('on');
+$('dlgY').onclick=()=>{$('dlg').classList.remove('on');const f=dlgY;dlgY=null;f&&f()};
+
+/* ---------- Setup ---------- */
+const setSw=(el,v)=>el.setAttribute('aria-checked',v?'true':'false');
+function renderSetup(){
+  $('tCount').textContent=ar(S.teams.length);
+  $('teamInputs').innerHTML=S.teams.map((t,i)=>`<label><span class="dot" style="background:${COLORS[i]}"></span><input class="field" data-ti="${i}" maxlength="24" value="${esc(t.n)}" aria-label="اسم الفريق ${i+1}"></label>`).join('');
+  setSw($('swTimer'),S.set.timer);setSw($('swPen'),S.set.pen);setSw($('swSound'),S.set.sound);
+  $('secs').value=String(S.set.secs);$('secs').disabled=!S.set.timer;
+}
+const ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس'];
+$('teamInputs').addEventListener('input',e=>{const i=+e.target.dataset.ti;if(S.teams[i]){S.teams[i].n=e.target.value;save()}});
+$('tPlus').onclick=()=>{if(S.teams.length<6){S.teams.push({n:'الفريق '+ORD[S.teams.length],s:0});renderSetup();save()}};
+$('tMinus').onclick=()=>{if(S.teams.length>1){S.teams.pop();if(S.turn>=S.teams.length)S.turn=0;renderSetup();save()}};
+$('swTimer').onclick=()=>{S.set.timer=!S.set.timer;renderSetup();save()};
+$('swPen').onclick=()=>{S.set.pen=!S.set.pen;renderSetup();save()};
+$('swSound').onclick=()=>{S.set.sound=!S.set.sound;renderSetup();soundBtn();save();SFX.click()};
+$('secs').onchange=e=>{S.set.secs=+e.target.value;save()};
+
+function validate(){
+  for(const [ci,c] of S.data.cats.entries()){
+    if(!c.name.trim())return{ci,m:`الفئة رقم ${ar(ci+1)} بلا اسم.`};
+    for(const [qi,q] of c.qs.entries()){
+      if(!q.q.trim())return{ci,m:`السؤال ${ar(qi+1)} في فئة «${c.name}» فارغ.`};
+      if(q.o.some(o=>!String(o).trim()))return{ci,m:`أحد خيارات السؤال ${ar(qi+1)} في فئة «${c.name}» فارغ.`};
+      if(!(q.p>0))return{ci,m:`نقاط السؤال ${ar(qi+1)} في فئة «${c.name}» غير صحيحة.`};
+    }
+  }
+  return null;
+}
+$('goSetup').onclick=()=>{renderSetup();show('setup')};
+$('goResume').onclick=()=>{renderBoard();show('board')};
+$('startGame').onclick=()=>{
+  S.teams.forEach((t,i)=>{t.n=t.n.trim()||'الفريق '+ORD[i]});
+  const v=validate();if(v){toast(v.m);openEditor(v.ci);return}
+  const go=()=>{S.teams.forEach(t=>t.s=0);S.used={};S.turn=0;S.active=true;save();SFX.select();renderBoard();show('board')};
+  if(S.active&&usedN())ask('توجد لعبة جارية. هل تريد بدء لعبة جديدة وتصفير النقاط؟',go,'ابدأ من جديد');else go();
+};
+$('setupEdit').onclick=()=>openEditor(0);
+
+/* ---------- Editor ---------- */
+let edCat=0,edFrom='intro';
+function openEditor(ci){edCat=ci||0;edFrom=document.querySelector('.screen.on')?.id||'intro';renderEditor();show('editor')}
+function renderTabs(){
+  $('tabs').innerHTML=S.data.cats.map((c,i)=>`<button class="tab${i===edCat?' on':''}" role="tab" aria-selected="${i===edCat}" data-c="${i}"><span class="n">${ar(i+1)}</span>${esc(c.name)||'بلا اسم'}</button>`).join('');
+}
+function renderEditor(){
+  renderTabs();
+  const c=S.data.cats[edCat];
+  $('catName').value=c.name;
+  $('cN').textContent=ar(S.data.cats.length);$('qN').textContent=ar(c.qs.length);
+  $('cMinus').disabled=S.data.cats.length<2;$('cPlus').disabled=S.data.cats.length>=MAXC;
+  $('qMinus').disabled=c.qs.length<2;$('qPlus').disabled=c.qs.length>=MAXQ;$('delCat').disabled=S.data.cats.length<2;
+  $('sugg').innerHTML='<span class="hint" style="align-self:center">اقتراحات:</span>'+SUGG.map(s=>`<button data-s="${esc(s)}">${esc(s)}</button>`).join('');
+  $('qedit').innerHTML=c.qs.map((q,qi)=>`<div class="qcard" data-q="${qi}">
+    <div class="qhead"><span class="badge">${ar(qi+1)}</span>
+      <label>النقاط <input class="field" type="number" min="1" step="50" data-f="p" value="${esc(q.p)}"></label>
+      ${S.used[q.id]?'<span class="hint">(سؤال مُستخدم في اللعبة الحالية)</span>':''}<button class="btn sm danger del" data-del="${qi}" ${c.qs.length<2?'disabled':''}>حذف السؤال</button></div>
+    <textarea class="field" data-f="q" aria-label="نص السؤال" placeholder="اكتب السؤال هنا">${esc(q.q)}</textarea>
+    <div class="opts-edit">${q.o.map((o,oi)=>`<div class="oe${q.a===oi?' right':''}"><button class="radio" data-a="${oi}" aria-label="اجعل الخيار ${LET[oi]} هو الصحيح" aria-pressed="${q.a===oi}">${q.a===oi?'✓':'○'}</button><span class="lt">${LET[oi]}</span><input class="field" data-f="o" data-o="${oi}" value="${esc(o)}" aria-label="الخيار ${LET[oi]}"></div>`).join('')}</div>
+  </div>`).join('');
+}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-c]');if(b){edCat=+b.dataset.c;renderEditor()}};
+$('catName').oninput=e=>{S.data.cats[edCat].name=e.target.value;renderTabs();save()};
+$('sugg').onclick=e=>{const b=e.target.closest('[data-s]');if(b){S.data.cats[edCat].name=b.dataset.s;$('catName').value=b.dataset.s;renderTabs();save()}};
+$('qedit').addEventListener('input',e=>{
+  const card=e.target.closest('[data-q]');if(!card)return;const q=S.data.cats[edCat].qs[+card.dataset.q],f=e.target.dataset.f;
+  if(f==='q')q.q=e.target.value;else if(f==='o')q.o[+e.target.dataset.o]=e.target.value;else if(f==='p')q.p=Math.max(0,Math.round(+e.target.value)||0);
+  save();
+});
+$('qedit').addEventListener('click',e=>{
+  const del=e.target.closest('[data-del]');
+  if(del){const qi=+del.dataset.del,qs=S.data.cats[edCat].qs;if(qs.length<2)return;ask(`حذف السؤال رقم ${ar(qi+1)} من فئة «${S.data.cats[edCat].name}»؟`,()=>{qs.splice(qi,1);save();renderEditor()},'حذف');return}
+  const b=e.target.closest('[data-a]');if(!b)return;const card=b.closest('[data-q]');
+  S.data.cats[edCat].qs[+card.dataset.q].a=+b.dataset.a;save();SFX.click();
+  card.querySelectorAll('.oe').forEach((el,i)=>{const r=i===+b.dataset.a;el.classList.toggle('right',r);const rb=el.querySelector('.radio');rb.textContent=r?'✓':'○';rb.setAttribute('aria-pressed',r)});
+});
+const nextP=qs=>qs.length?(qs[qs.length-1].p||0)+200:200;
+const addQ=c=>{if(c.qs.length<MAXQ)c.qs.push(blankQ(nextP(c.qs)))};
+$('qPlus').onclick=()=>{addQ(S.data.cats[edCat]);save();renderEditor();toast('أُضيف سؤال جديد في آخر الفئة. اكتب نصه وخياراته.')};
+$('qMinus').onclick=()=>{const qs=S.data.cats[edCat].qs;if(qs.length<2)return;const last=qs[qs.length-1];
+  const go=()=>{qs.pop();save();renderEditor()};(last.q.trim()||S.used[last.id])?ask(`سيُحذف آخر سؤال (رقم ${ar(qs.length)}) من هذه الفئة. متابعة؟`,go,'حذف'):go()};
+$('qAll').onclick=()=>{const n=S.data.cats[edCat].qs.length;ask(`جعل عدد الأسئلة ${ar(n)} في كل الفئات؟ تُضاف أسئلة فارغة أو تُحذف الأسئلة الزائدة من آخر كل فئة.`,()=>{S.data.cats.forEach(c=>{while(c.qs.length<n)addQ(c);if(c.qs.length>n)c.qs.length=n});save();renderEditor();toast('تم توحيد عدد الأسئلة.')},'تطبيق')};
+$('cPlus').onclick=()=>{if(S.data.cats.length>=MAXC)return;const n=S.data.cats[edCat].qs.length;S.data.cats.push({name:'فئة جديدة',qs:Array.from({length:n},(_,i)=>blankQ((i+1)*200))});edCat=S.data.cats.length-1;save();renderEditor();toast('أُضيفت فئة جديدة. اختر اسمها واكتب أسئلتها.')};
+const delCat=i=>{if(S.data.cats.length<2)return;ask(`حذف فئة «${S.data.cats[i].name}» بكل أسئلتها؟`,()=>{S.data.cats.splice(i,1);edCat=Math.min(edCat,S.data.cats.length-1);save();renderEditor()},'حذف الفئة')};
+$('cMinus').onclick=()=>delCat(S.data.cats.length-1);
+$('delCat').onclick=()=>delCat(edCat);
+$('edReset').onclick=()=>ask('سيتم حذف كل تعديلاتك واستعادة الفئات والأسئلة الأصلية. هل أنت متأكد؟',()=>{S.data=defData();save();renderEditor();toast('تمت استعادة الأسئلة الأصلية.')},'استعادة');
+$('edStart').onclick=()=>{
+  const v=validate();if(v){toast(v.m);edCat=v.ci;renderEditor();return}
+  if(S.active&&edFrom==='board'){renderBoard();show('board')}else{renderSetup();show('setup')}
+};
+
+/* ---------- Board ---------- */
+const total=()=>S.data.cats.reduce((n,c)=>n+c.qs.length,0);
+const usedN=()=>S.data.cats.reduce((n,c)=>n+c.qs.filter(q=>S.used[q.id]).length,0);
+function renderTeams(bumpI){
+  $('teams').innerHTML=S.teams.map((t,i)=>`<div class="team${i===S.turn?' turn':''}">
+    <div class="info" data-turn="${i}" title="اضغط لجعل الدور لهذا الفريق"><div class="nm"><span class="dot" style="background:${COLORS[i]}"></span>${esc(t.n)}</div><div class="sc${i===bumpI?' bump':''}">${ar(t.s)}</div></div>
+    <div class="adj"><button data-adj="${i}" data-v="100" aria-label="إضافة ١٠٠ نقطة لـ ${esc(t.n)}">+</button><button data-adj="${i}" data-v="-100" aria-label="خصم ١٠٠ نقطة من ${esc(t.n)}">−</button></div></div>`).join('');
+}
+function renderBoard(){
+  renderTeams();
+  const cats=S.data.cats;let h=cats.map(c=>`<div class="ch">${esc(c.name)}</div>`).join('');
+  const rows=Math.max(...cats.map(c=>c.qs.length));$('grid').style.setProperty('--n',cats.length);
+  for(let r=0;r<rows;r++)h+=cats.map((c,ci)=>{
+    const q=c.qs[r];if(!q)return'<div class="cell empty"></div>';const u=S.used[q.id],d=(ci+r)*.03;
+    if(!u)return`<button class="cell" data-c="${ci}" data-r="${r}" style="animation-delay:${d}s" aria-label="${esc(c.name)}، ${q.p} نقطة"><span>${ar(q.p)}</span></button>`;
+    const tn=u.t!=null&&S.teams[u.t]?S.teams[u.t].n:'';
+    const res=u.ok===true?`<div class="res ok">✓ ${esc(tn)}</div>`:u.ok===false?`<div class="res no">✗ ${esc(tn)}</div>`:'<div class="res rv">كُشفت الإجابة</div>';
+    return`<button class="cell" disabled aria-label="سؤال مُستخدم"><span>${ar(q.p)}</span>${res}</button>`;
+  }).join('');
+  $('grid').innerHTML=h;
+  const n=usedN();$('prog').textContent=`تمت الإجابة عن ${ar(n)} من ${ar(total())} سؤالًا`;
+}
+$('teams').onclick=e=>{
+  const a=e.target.closest('[data-adj]');
+  if(a){const i=+a.dataset.adj,v=+a.dataset.v;S.teams[i].s+=v;save();v>0?SFX.click():tone(300,0,.08,'triangle',.08);renderTeams(i);return}
+  const t=e.target.closest('[data-turn]');if(t){S.turn=+t.dataset.turn;save();SFX.click();renderTeams()}
+};
+$('grid').onclick=e=>{const b=e.target.closest('.cell:not([disabled])');if(b)openQ(+b.dataset.c,+b.dataset.r)};
+function soundBtn(){$('bSound').textContent=S.set.sound?'🔊 الصوت':'🔇 صامت';$('bSound').setAttribute('aria-pressed',!S.set.sound)}
+$('bSound').onclick=()=>{S.set.sound=!S.set.sound;soundBtn();save();SFX.click()};
+$('bFull').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>toast('ملء الشاشة غير متاح هنا. جرّب المفتاح F11.'))}catch(e){toast('ملء الشاشة غير متاح هنا. جرّب المفتاح F11.')}};
+$('bEdit').onclick=()=>openEditor(0);
+$('bEnd').onclick=()=>{const left=total()-usedN();left?ask(`ما زال هناك ${ar(left)} سؤالًا لم يُلعب. هل تريد إنهاء المسابقة وعرض النتائج؟`,showFinal,'عرض النتائج'):showFinal()};
+const restart=()=>{S.teams.forEach(t=>t.s=0);S.used={};S.turn=0;S.active=true;save();renderBoard();show('board');toast('بدأت لعبة جديدة. النقاط صفر لكل الفرق.')};
+$('bRestart').onclick=()=>ask('هل تريد إعادة اللعبة؟ ستُصفَّر جميع النقاط وتعود كل الأسئلة متاحة (تبقى أسئلتك المعدّلة كما هي).',restart,'إعادة اللعبة');
+
+/* ---------- Question ---------- */
+let cur=null,tmr=null;
+const CIRC=276.5;
+function stopTimer(){clearInterval(tmr);tmr=null}
+function drawRing(){const r=$('ring');$('ringN').textContent=ar(cur.left);$('ringFg').style.strokeDashoffset=CIRC*(1-cur.left/S.set.secs);r.classList.toggle('low',cur.left<=5)}
+function startTimer(){
+  stopTimer();if(!S.set.timer||cur.locked)return;
+  $('qPause').hidden=false;$('qPause').textContent='إيقاف المؤقت';
+  tmr=setInterval(()=>{cur.left--;drawRing();if(cur.left<=5&&cur.left>0)SFX.tick();if(cur.left<=0){stopTimer();timeUp()}},1000);
+}
+function renderWho(){
+  $('who').innerHTML=S.teams.length>1?'<span class="lbl">يُجيب:</span>'+S.teams.map((t,i)=>`<button class="chip${i===cur.team?' on':''}" data-team="${i}" ${cur.locked?'disabled':''}><span class="dot" style="background:${COLORS[i]}"></span>${esc(t.n)}</button>`).join(''):`<span class="chip on"><span class="dot" style="background:${COLORS[0]}"></span>${esc(S.teams[0].n)}</span>`;
+}
+function openQ(c,r){
+  const q=S.data.cats[c]&&S.data.cats[c].qs[r];
+  if(!q||S.used[q.id]||cur)return;
+  cur={c,r,q,team:S.turn,locked:false,left:S.set.secs};
+  SFX.select();
+  $('qcat').textContent=S.data.cats[c].name;$('qpts').textContent=ar(q.p)+' نقطة';
+  $('qtext').textContent=q.q;
+  $('opts').innerHTML=q.o.map((o,i)=>`<button class="opt" data-k="${i}"><span class="lt">${LET[i]}</span><span>${esc(o)}</span></button>`).join('');
+  $('verdict').textContent='';$('verdict').className='verdict';
+  $('qReveal').disabled=false;$('qReveal').textContent='كشف الإجابة الصحيحة';
+  $('qPause').hidden=true;
+  $('ring').hidden=!S.set.timer;if(S.set.timer){$('ringFg').style.transition='none';drawRing();$('ringFg').getBoundingClientRect();$('ringFg').style.transition=''}
+  renderWho();
+  $('qv').classList.add('on');document.body.style.overflow='hidden';
+  setTimeout(()=>{if(cur&&!cur.locked)startTimer()},600);
+  $('qBack').focus({preventScroll:true});
+}
+function lockQ(rec){
+  cur.locked=true;stopTimer();$('qPause').hidden=true;
+  S.used[cur.q.id]=rec;save();
+  $('opts').querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  renderWho();
+}
+function showRight(a){$('opts').querySelectorAll('.opt').forEach((b,i)=>{if(i===a)b.classList.add('right');else if(!b.classList.contains('wrong'))b.classList.add('dim')})}
+function choose(k){
+  if(!cur||cur.locked)return;
+  const q=cur.q,ok=k===q.a,t=S.teams[cur.team];
+  const delta=ok?q.p:(S.set.pen?-q.p:0);
+  t.s+=delta;
+  lockQ({t:cur.team,ok,d:delta});
+  const btn=$('opts').children[k];btn.classList.add('pick');
+  const tok=cur;
+  setTimeout(()=>{
+    if(cur!==tok)return;
+    btn.classList.remove('pick');
+    if(ok){btn.classList.add('right');SFX.ok();burst(40)}else{btn.classList.add('wrong');SFX.bad()}
+    showRight(q.a);
+    const v=$('verdict');
+    v.className='verdict '+(ok?'ok':'no');
+    v.textContent=ok?`إجابة صحيحة! +${ar(q.p)} نقطة لـ ${t.n}`:`إجابة خاطئة${delta?` (−${ar(q.p)} نقطة)`:''}. الإجابة الصحيحة: ${LET[q.a]}) ${q.o[q.a]}`;
+    $('qReveal').disabled=true;
+  },S.set.sound?700:250);
+}
+function timeUp(){
+  if(!cur||cur.locked)return;
+  const q=cur.q,t=S.teams[cur.team],delta=S.set.pen?-q.p:0;t.s+=delta;
+  lockQ({t:cur.team,ok:false,d:delta});SFX.bad();showRight(q.a);
+  $('verdict').className='verdict no';$('verdict').textContent=`انتهى الوقت!${delta?` (−${ar(q.p)} نقطة)`:''} الإجابة الصحيحة: ${LET[q.a]}) ${q.o[q.a]}`;
+  $('qReveal').disabled=true;
+}
+$('opts').onclick=e=>{const b=e.target.closest('.opt');if(b)choose(+b.dataset.k)};
+$('who').onclick=e=>{const b=e.target.closest('[data-team]');if(b&&cur&&!cur.locked){cur.team=+b.dataset.team;SFX.click();renderWho()}};
+$('qReveal').onclick=()=>{
+  if(!cur||cur.locked)return;
+  ask('كشف الإجابة الآن سيُغلق هذا السؤال دون احتساب نقاط. متابعة؟',()=>{
+    if(!cur||cur.locked)return;
+    lockQ({t:null,ok:null,d:0});showRight(cur.q.a);tone(660,0,.4,'sine',.15);
+    $('verdict').className='verdict rv';$('verdict').textContent=`الإجابة الصحيحة: ${LET[cur.q.a]}) ${cur.q.o[cur.q.a]}`;
+    $('qReveal').disabled=true;
+  },'كشف الإجابة');
+};
+$('qPause').onclick=()=>{if(!cur||cur.locked)return;if(tmr){stopTimer();$('qPause').textContent='استئناف المؤقت'}else startTimer()};
+function closeQ(){
+  if(!cur)return;
+  const wasLocked=cur.locked,ci=cur.team;stopTimer();
+  $('qv').classList.remove('on');document.body.style.overflow='';
+  cur=null;
+  if(wasLocked){if(S.teams.length>1)S.turn=(S.turn+1)%S.teams.length;save()}
+  renderBoard();
+  if(wasLocked){renderTeams(ci);if(usedN()>=total())setTimeout(showFinal,700)}
+}
+$('qBack').onclick=()=>{
+  if(cur&&!cur.locked)ask('لم تتم الإجابة عن هذا السؤال بعد. سيبقى متاحًا على اللوحة. هل تريد العودة؟',closeQ,'العودة');else closeQ();
+};
+document.addEventListener('keydown',e=>{
+  if($('dlg').classList.contains('on')){if(e.key==='Escape')$('dlg').classList.remove('on');return}
+  if(!cur)return;
+  const m={'1':0,'2':1,'3':2,'4':3,'أ':0,'ب':1,'ج':2,'د':3}[e.key];
+  if(m!=null&&!cur.locked&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))choose(m);
+});
+
+/* ---------- Final ---------- */
+function showFinal(){
+  const rk=S.teams.map((t,i)=>({...t,i})).sort((a,b)=>b.s-a.s);
+  const top=rk[0].s,ties=rk.filter(t=>t.s===top),mx=Math.max(1,...rk.map(t=>Math.abs(t.s)));
+  $('winLbl').textContent=S.teams.length===1?'مجموع نقاطك':ties.length>1?'تعادل في المركز الأول!':'الفائز بلقب «من سيربح المليون؟»';
+  $('winner').textContent=S.teams.length===1?ar(top)+' نقطة':ties.map(t=>t.n).join(' و ');
+  $('podium').innerHTML=rk.map((t,i)=>`<div class="pr${t.s===top?' first':''}" style="animation-delay:${i*.12}s"><span class="rk">${t.s===top?'🏆':ar(i+1)}</span><div class="nm"><span class="dot" style="background:${COLORS[t.i]};display:inline-block;margin-inline-end:8px"></span>${esc(t.n)}<div class="bar"><i style="width:${Math.max(0,t.s)/mx*100}%"></i></div></div><span class="sc">${ar(t.s)}</span></div>`).join('');
+  show('final');SFX.win();burst(220);
+}
+$('fNew').onclick=()=>ask('بدء لعبة جديدة بالفرق نفسها وتصفير النقاط؟',restart,'لعبة جديدة');
+$('fBoard').onclick=()=>{renderBoard();show('board')};
+
+/* ---------- Confetti ---------- */
+const cv=$('confetti'),cx=cv.getContext('2d');let parts=[],raf=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burst(n){
+  if(reduce)return;
+  const layer=document.querySelector('#final.on')?cv:null;
+  if(!layer){cv.style.zIndex=30;document.body.appendChild(cv)}else cv.style.zIndex=5;
+  cv.width=innerWidth;cv.height=innerHeight;
+  const cols=['#e6c36a','#fff1c4','#b8902f','#4fc3f7','#ef6f8a','#6fe3a2'];
+  for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*innerWidth*.6,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,c:cols[i%cols.length],a:Math.random()*6,va:(Math.random()-.5)*.3,l:160+Math.random()*80});
+  if(!raf)loop();
+}
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(p=>p.l-->0&&p.y<cv.height+20);
+  for(const p of parts){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()}
+  raf=parts.length?requestAnimationFrame(loop):(cx.clearRect(0,0,cv.width,cv.height),null);
+}
+
+/* ---------- Edit entry ---------- */
+$('goEdit').onclick=()=>openEditor(0);
+soundBtn();
+show('intro');
+}
+</script>
+</body>
+</html>
