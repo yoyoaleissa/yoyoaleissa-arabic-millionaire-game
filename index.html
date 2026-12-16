@@ -143,8 +143,8 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink)}
 
 <!-- ============ EDITOR ============ -->
 <style>
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:thin}
-.tab{flex:none;padding:10px 18px;border-radius:14px;border:1px solid rgba(230,195,106,.3);background:var(--card);font-weight:700;min-height:46px;max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px;margin-bottom:16px}
+.tab{padding:10px 12px;border-radius:14px;border:1px solid rgba(230,195,106,.3);background:var(--card);font-weight:700;min-height:46px;text-align:start;line-height:1.3}
 .tab.on{background:linear-gradient(180deg,#f3d88a,#c99a32);color:#1a1200;border-color:var(--goldl)}
 .tab .n{font-family:"Reem Kufi";opacity:.7;margin-inline-end:6px}
 .cat-name{display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
