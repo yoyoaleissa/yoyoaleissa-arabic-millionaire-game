@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>من سيربح المليون؟</title>
-<meta name="claude:search" content="لعبة مسابقة صفية تفاعلية باللغة العربية لليوم العالمي للغة العربية، على نمط لوحة جيوباردي: ست فئات وستة أسئلة لكل فئة بنقاط من ٢٠٠ إلى ١٢٠٠. يختار المعلم الفئات ويعدّل الأسئلة، وتتنافس الفرق مع مؤقت وأصوات ولوحة نتائج نهائية. تصميم كحلي وذهبي بزخارف وخط عربي.">
+<meta name="claude:search" content="لعبة مسابقة صفية تفاعلية باللغة العربية لليوم العالمي للغة العربية، على نمط لوحة جيوباردي: عشر فئات وستة أسئلة لكل فئة بنقاط من ٢٠٠ إلى ١٢٠٠. يختار المعلم الفئات ويعدّل الأسئلة، وتتنافس الفرق مع مؤقت وأصوات ولوحة نتائج نهائية. تصميم كحلي وذهبي بزخارف وخط عربي.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -72,7 +72,7 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink)}
     </svg>
     <div class="title-wrap"><h1 class="title gt">من سيربح المليون؟</h1></div>
     <p class="sub">اليوم العالمي للغة العربية — ١٨ ديسمبر</p>
-    <p class="sub2">مسابقة لغة الضاد: اختاروا الفئة والنقاط، فكلما كبرت النقاط صعب السؤال. ست فئات وستة وثلاثون سؤالًا جاهزة، ويمكنكم تغيير عددها.</p>
+    <p class="sub2">مسابقة لغة الضاد: اختاروا الفئة والنقاط، فكلما كبرت النقاط صعب السؤال. عشر فئات وستون سؤالًا جاهزة، ويمكنكم تغيير عددها.</p>
     <div class="intro-btns">
       <button class="btn gold" id="goSetup">ابدأ المسابقة</button>
       <button class="btn" id="goEdit">تخصيص الفئات والأسئلة</button>
@@ -173,7 +173,7 @@ textarea.field{resize:vertical;min-height:70px;line-height:1.5}
 <section id="editor" class="screen">
   <div class="wrap">
     <h2 class="h2">تخصيص الفئات والأسئلة</h2>
-    <p class="lead">حدّدوا عدد الفئات (حتى ٨) وعدد الأسئلة في كل فئة (حتى ١٠)، وغيّروا اسم أي فئة، وعدّلوا الأسئلة والخيارات والنقاط، واختاروا الإجابة الصحيحة بالضغط على ✓. التغييرات تُحفظ تلقائيًا.</p>
+    <p class="lead">حدّدوا عدد الفئات (حتى ١٢) وعدد الأسئلة في كل فئة (حتى ١٠)، وغيّروا اسم أي فئة، وعدّلوا الأسئلة والخيارات والنقاط، واختاروا الإجابة الصحيحة بالضغط على ✓. التغييرات تُحفظ تلقائيًا.</p>
     <div class="counts">
       <div class="cnt"><span>عدد الفئات</span><div class="stepper"><button id="cMinus" aria-label="إنقاص عدد الفئات">−</button><b id="cN"></b><button id="cPlus" aria-label="زيادة عدد الفئات">+</button></div></div>
       <div class="cnt"><span>عدد الأسئلة في هذه الفئة</span><div class="stepper"><button id="qMinus" aria-label="إنقاص عدد الأسئلة">−</button><b id="qN"></b><button id="qPlus" aria-label="زيادة عدد الأسئلة">+</button></div></div>
@@ -218,6 +218,8 @@ textarea.field{resize:vertical;min-height:70px;line-height:1.5}
 .cell span{color:transparent;background:linear-gradient(180deg,#fff4cf,#e6c36a 55%,#b0821f);-webkit-background-clip:text;background-clip:text}
 .cell:not([disabled]):hover{transform:scale(1.05);box-shadow:0 0 0 2px var(--gold),0 10px 30px rgba(230,195,106,.35);background:linear-gradient(180deg,#2146ac,#10245c)}
 .cell.empty{visibility:hidden}
+.grid.many .ch{font-size:clamp(12px,1.15vw,20px);padding:8px 4px}
+.grid.many .cell{font-size:clamp(16px,2.1vw,36px)}
 .cell[disabled]{cursor:default;background:rgba(5,12,32,.6);border-color:rgba(255,255,255,.08);animation:none}
 .cell[disabled] span{background:none;color:#3c4a70;font-size:.6em}
 .cell .res{position:absolute;inset:auto 4px 4px;font-family:Tajawal;font-size:clamp(10px,1vw,14px);font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -397,20 +399,48 @@ const RAW=[
   ['مَن يُنسب إليه وضع علم النحو في الروايات المشهورة؟',['سيبويه','أبو الأسود الدؤلي','الجاحظ','المتنبي'],1],
   ['ما اسم الكتاب الشهير الذي ألّفه سيبويه في النحو؟',['العين','لسان العرب','البيان والتبيين','الكتاب'],3],
   ['مَن صاحب معجم «العين»، أول معجم في العربية؟',['ابن منظور','الفيروزآبادي','الخليل بن أحمد الفراهيدي','ابن جنّي'],2],
-  ['في أي عام اعتُمدت العربية لغةً رسمية في الأمم المتحدة؟',['١٩٧٣','١٩٤٨','١٩٦٠','١٩٩٠'],0]]]
+  ['في أي عام اعتُمدت العربية لغةً رسمية في الأمم المتحدة؟',['١٩٧٣','١٩٤٨','١٩٦٠','١٩٩٠'],0]]],
+ ['الكناية',[
+  ['قولهم: «يعضُّ أصابعَ الندم» كنايةٌ عن:',['الجوع الشديد','الندم الشديد','الغضب','الألم'],1],
+  ['ما الكناية؟',['تشبيهٌ حُذف أحد طرفيه','لفظٌ أُريد به لازمُ معناه مع جواز إرادة المعنى الأصلي','تشبيهٌ حُذفت أداته','اتفاق لفظين في النطق واختلافهما في المعنى'],1],
+  ['قولهم: «رجعَ بخُفَّي حُنين» كنايةٌ عن:',['الغنى','الشجاعة','الخيبة والفشل','السرعة'],2],
+  ['قولهم: «فلانٌ نظيفُ اليد» كنايةٌ عن:',['الأمانة والنزاهة','النظافة','الكرم','القوة'],0],
+  ['ما نوع الكناية في قولنا: «لغةُ الضاد»؟',['كناية عن صفة','كناية عن نسبة','استعارة مكنية','كناية عن موصوف'],3],
+  ['ما نوع الكناية في: «المجدُ بين ثوبيه، والكرمُ ملءُ بُرديه»؟',['كناية عن صفة','كناية عن موصوف','كناية عن نسبة','تشبيه بليغ'],2]]],
+ ['العطف',[
+  ['ما حرف العطف في جملة: «جاء محمدٌ وعليٌّ»؟',['الواو','جاء','في','إنّ'],0],
+  ['ما إعراب «عليٌّ» في جملة: «جاء محمدٌ وعليٌّ»؟',['مفعول به منصوب','اسم معطوف مرفوع','مبتدأ مرفوع','خبر مرفوع'],1],
+  ['أيُّ حروف العطف يفيد الترتيب مع التعقيب (دون مهلة)؟',['ثمّ','الواو','الفاء','أو'],2],
+  ['حرف العطف «ثمّ» يفيد:',['مطلق الجمع','التخيير','الإضراب','الترتيب مع التراخي'],3],
+  ['أكمل بحرف عطف ينفي الحكم عمّا بعده: «قرأتُ الكتابَ ... المجلةَ»',['لا','بل','ثمّ','الفاء'],0],
+  ['ما إعراب «الطالبَين» في: «كافأ المديرُ المعلمَ والطالبَين»؟',['معطوف منصوب بالفتحة','معطوف مجرور بالياء','معطوف منصوب بالياء لأنه مثنّى','مفعول به ثانٍ منصوب'],2]]],
+ ['المبني للمجهول',[
+  ['أيُّ الأفعال الآتية مبنيٌّ للمجهول؟',['كَتَبَ','كُتِبَ','يَكتُبُ','اكتُبْ'],1],
+  ['ما إعراب «الزجاجُ» في جملة: «كُسِرَ الزجاجُ»؟',['نائب فاعل مرفوع','فاعل مرفوع','مفعول به منصوب','مبتدأ مرفوع'],0],
+  ['ما الفعل الماضي المبني للمجهول من «فَهِمَ»؟',['فَهَّمَ','تفاهَمَ','فاهَمَ','فُهِمَ'],3],
+  ['ما المضارع المبني للمجهول من «يَكتُبُ»؟',['يُكتِبُ','يُكاتَبُ','يُكتَبُ','يَكتَتِبُ'],2],
+  ['من أسباب حذف الفاعل وبناء الفعل للمجهول:',['أن يكون الفعل لازمًا','الجهل بالفاعل','أن يكون الفاعل جمعًا','أن يكون الفعل مضارعًا'],1],
+  ['ما الفعل الماضي المبني للمجهول من «قالَ»؟',['قِيلَ','قُولَ','قُوِلَ','قُيِلَ'],0]]],
+ ['جمع الكلمات الصعبة',[
+  ['ما جمع كلمة «كِتاب»؟',['أكتاب','كُتُب','كتابون','كواتب'],1],
+  ['ما جمع كلمة «عَصا»؟',['عصوات','أعصاء','عِصِيّ','عصايا'],2],
+  ['ما جمع كلمة «فَم»؟',['أفواه','فموم','أفمام','فُمّات'],0],
+  ['ما جمع كلمة «امرأة» من غير لفظها؟',['أمراء','مرآت','امرآت','نساء'],3],
+  ['ما جمع كلمة «ماء»؟',['ماءات','مياه','أمياء','موائه'],1],
+  ['ما جمع كلمة «شيء»؟',['شيوءات','أشيئة','أشياء','شيآن'],2]]]
 ];
 const SUGG=['النحو','الصرف','البلاغة','الإملاء','المفردات والمعاني','تاريخ اللغة العربية وأعلامها','الأدب والشعر','الأمثال العربية','الخط العربي','علامات الترقيم','الأضداد والمترادفات','الجموع'];
 const COLORS=['#e6c36a','#4fc3f7','#ef6f8a','#6fe3a2','#b39ddb','#ffab5e'];
 const LET=['أ','ب','ج','د'];
 let idn=Date.now();const uid=()=>'q'+(idn++).toString(36);
-const defData=()=>({cats:RAW.map(([name,qs])=>({name,qs:qs.map(([q,o,a],i)=>({id:uid(),q,o:[...o],a,p:PTS[i]}))}))});
-const MAXC=8,MAXQ=10;
+const defData=()=>({cats:RAW.map(([name,qs])=>({name,qs:qs.map(([q,o,a],i)=>({id:uid(),q,o:[...o],a,p:PTS[i]}))})),ver:VER});
+const MAXC=12,MAXQ=10;const VER=2,NEWC=['الكناية','العطف','المبني للمجهول','جمع الكلمات الصعبة'];
 
 /* ---------- State + storage ---------- */
 const blankQ=p=>({id:uid(),q:'',o:['','','',''],a:0,p});
 const KEY='wald-millionaire-v1';
 let S={data:defData(),teams:[{n:'الفريق الأول',s:0},{n:'الفريق الثاني',s:0}],turn:0,used:{},active:false,set:{timer:true,secs:30,pen:false,sound:true}};
-try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.data&&Array.isArray(j.data.cats)&&j.data.cats.length){S=Object.assign(S,j);S.data.cats.forEach(c=>{if(!c.qs.length)c.qs.push(blankQ(200));c.qs.forEach(q=>{if(!q.id)q.id=uid()})})}}catch(e){}
+try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.data&&Array.isArray(j.data.cats)&&j.data.cats.length){S=Object.assign(S,j);S.data.cats.forEach(c=>{if(!c.qs.length)c.qs.push(blankQ(200));c.qs.forEach(q=>{if(!q.id)q.id=uid()})});if(S.data.ver!==VER){const d=defData();d.cats.filter(c=>NEWC.includes(c.name)&&!S.data.cats.some(x=>x.name===c.name)).forEach(c=>{if(S.data.cats.length<MAXC)S.data.cats.push(c)});S.data.ver=VER}}}catch(e){}
 let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},150)};
 
 const $=id=>document.getElementById(id);
@@ -541,7 +571,7 @@ function renderTeams(bumpI){
 function renderBoard(){
   renderTeams();
   const cats=S.data.cats;let h=cats.map(c=>`<div class="ch">${esc(c.name)}</div>`).join('');
-  const rows=Math.max(...cats.map(c=>c.qs.length));$('grid').style.setProperty('--n',cats.length);
+  const rows=Math.max(...cats.map(c=>c.qs.length));$('grid').style.setProperty('--n',cats.length);$('grid').classList.toggle('many',cats.length>7);
   for(let r=0;r<rows;r++)h+=cats.map((c,ci)=>{
     const q=c.qs[r];if(!q)return'<div class="cell empty"></div>';const u=S.used[q.id],d=(ci+r)*.03;
     if(!u)return`<button class="cell" data-c="${ci}" data-r="${r}" style="animation-delay:${d}s" aria-label="${esc(c.name)}، ${q.p} نقطة"><span>${ar(q.p)}</span></button>`;
