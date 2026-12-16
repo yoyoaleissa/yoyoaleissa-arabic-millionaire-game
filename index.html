@@ -438,7 +438,7 @@ const MAXC=12,MAXQ=10;const VER=2,NEWC=['الكناية','العطف','المب�
 
 /* ---------- State + storage ---------- */
 const blankQ=p=>({id:uid(),q:'',o:['','','',''],a:0,p});
-const KEY='wald-millionaire-v1';
+const KEY='wald-millionaire-v2';
 let S={data:defData(),teams:[{n:'الفريق الأول',s:0},{n:'الفريق الثاني',s:0}],turn:0,used:{},active:false,set:{timer:true,secs:30,pen:false,sound:true}};
 try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.data&&Array.isArray(j.data.cats)&&j.data.cats.length){S=Object.assign(S,j);S.data.cats.forEach(c=>{if(!c.qs.length)c.qs.push(blankQ(200));c.qs.forEach(q=>{if(!q.id)q.id=uid()})});if(S.data.ver!==VER){const d=defData();d.cats.filter(c=>NEWC.includes(c.name)&&!S.data.cats.some(x=>x.name===c.name)).forEach(c=>{if(S.data.cats.length<MAXC)S.data.cats.push(c)});S.data.ver=VER}}}catch(e){}
 let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},150)};
